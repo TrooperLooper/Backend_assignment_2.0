@@ -1,42 +1,3 @@
-let running = true;
-
-while (running) {
-  const choice = prompt(`
-    ContactBook Menu:
-    1. Add Contact
-    2. List Contact
-    3. Find by name
-    4. Remove by id
-    5. Exit
-    Enter your choice: `);
-
-  switch (choice) {
-    case "1":
-      addContact();
-      break;
-
-    case "2":
-      listContacts();
-      break;
-
-    case "3":
-      findByName();
-      break;
-
-    case "4":
-      removeById();
-      break;
-
-    case "5":
-      running = false;
-      alert("Thank you for using my phonebook!");
-      break;
-
-    default:
-      console.log("Invalid choice.");
-  }
-}
-
 interface Contact {
   id: number;
   name: string;
@@ -71,6 +32,7 @@ const contacts: Contact[] = [
 
 function addContact(contact: Contact): void {
   contacts.push(contact);
+  console.log(`Contact ${contact.name} added.`);
 }
 
 function listContacts(): void {
@@ -87,6 +49,7 @@ function removeById(id: number): boolean {
   const index = contacts.findIndex((contact) => contact.id === id);
   if (index !== -1) {
     contacts.splice(index, 1);
+    console.log(`Contact with id ${id} removed.`);
     return true;
   }
   return false;
